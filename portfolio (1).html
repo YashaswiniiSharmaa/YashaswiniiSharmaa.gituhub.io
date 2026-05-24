@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yashaswini Sharma | Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --sand: #E8DFD0;
+    --tan: #C9B99A;
+    --brown: #8B6F52;
+    --dark-brown: #3D2B1F;
+    --charcoal: #2A2018;
+    --accent: #B5541A;
+    --accent-light: #E8A87C;
+    --text: #2A2018;
+    --text-muted: #7A6652;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--sand);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--dark-brown);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; right: -5%;
+    width: 55%; height: 110%;
+    background: var(--sand);
+    border-radius: 60% 0 0 60%;
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--dark-brown); transform: translateY(-1px); }
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--brown);
+    border: 1px solid var(--tan);
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+  .hero-card {
+    background: var(--warm-white);
+    border: 1px solid var(--tan);
+    border-radius: 8px;
+    padding: 2rem;
+    width: 300px;
+    box-shadow: 8px 8px 0 var(--tan);
+  }
+  .hero-card-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+  .skill-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    margin: 3px;
+    border: 1px solid var(--tan);
+    color: var(--brown);
+    background: var(--cream);
+  }
+  .stat-row { display: flex; gap: 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--sand); }
+  .stat { text-align: center; flex: 1; }
+  .stat-num { font-family: var(--serif); font-size: 1.6rem; color: var(--accent); font-weight: 600; }
+  .stat-lbl { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.08em; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--warm-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center; }
+  .about-image-box {
+    aspect-ratio: 3/4;
+    background: var(--sand);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-initials {
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--tan);
+    font-weight: 600;
+    font-style: italic;
+  }
+  .about-image-box::after {
+    content: '';
+    position: absolute; bottom: -12px; right: -12px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--tan);
+    border-radius: 6px;
+    z-index: -1;
+  }
+  .about-body p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.85; margin-bottom: 1.2rem; }
+  .about-body strong { color: var(--dark-brown); font-weight: 500; }
+  .tools-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .tool-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 3px;
+    background: var(--sand);
+    color: var(--dark-brown);
+    letter-spacing: 0.04em;
+  }
+
+  /* PROJECTS */
+  .projects { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    border-radius: 6px;
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(61,43,31,0.1); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--sand);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--dark-brown);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 1.5rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
+  .project-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--sand);
+    color: var(--brown);
+    text-transform: uppercase;
+  }
+  .project-link {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 10px; }
+
+  /* SKILLS */
+  .skills { background: var(--charcoal); }
+  .skills .section-tag { color: var(--accent-light); }
+  .skills .section-tag::before { background: var(--accent-light); }
+  .skills .section-title { color: var(--warm-white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-category {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 1.5rem;
+  }
+  .skill-cat-title {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 1rem;
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.7);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .skill-item:last-child { border-bottom: none; }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-light); flex-shrink: 0; }
+
+  /* CONTACT */
+  .contact { background: var(--sand); text-align: center; }
+  .contact .section-tag { justify-content: center; }
+  .contact .section-tag::before { display: none; }
+  .contact .section-title { margin-bottom: 1rem; }
+  .contact-sub { color: var(--text-muted); max-width: 480px; margin: 0 auto 2.5rem; font-size: 0.95rem; line-height: 1.8; }
+  .contact-email {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 2rem;
+  }
+  .contact-email:hover { text-decoration: underline; }
+  .social-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .social-link {
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--tan);
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brown);
+    text-decoration: none;
+    transition: all 0.2s;
+    background: var(--warm-white);
+  }
+  .social-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 2rem 4rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.3s; }
+  .hero-ctas { animation-delay: 0.4s; }
+  .hero-visual { animation: fadeUp 0.7s 0.5s ease both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero::before { display: none; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-image-box { aspect-ratio: 2/1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Yashaswini Sharma</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Data Analyst & Freelancer</div>
+    <h1>Turning raw data into <em>clear decisions</em></h1>
+    <p class="hero-desc">I help businesses clean, analyze, and visualize their data so they can act fast, not guess. Python · SQL · Power BI · Machine Learning.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-outline">Hire me</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-label">Skills & tools</div>
+      <div>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">pandas</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Excel</span>
+        <span class="skill-pill">Power BI</span>
+        <span class="skill-pill">matplotlib</span>
+        <span class="skill-pill">seaborn</span>
+        <span class="skill-pill">scikit-learn</span>
+        <span class="skill-pill">Tableau</span>
+        <span class="skill-pill">GitHub</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-lbl">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-lbl">Platforms</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-lbl">Curiosity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-image-box">
+      <div class="about-initials">YS</div>
+    </div>
+    <div class="about-body">
+      <div class="section-tag">About me</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Analyst by skill,<br/><em style="font-style:italic;color:var(--accent);">problem-solver</em> by nature</h2>
+      <p>Hi, I'm <strong>Yashaswini Sharma</strong>, a data analyst and freelancer passionate about making data accessible and useful for real business decisions.</p>
+      <p>I work with <strong>Python, SQL, Excel, and Power BI</strong> to clean messy datasets, find meaningful patterns, and build dashboards and models that give businesses clarity.</p>
+      <p>Currently deepening my skills through an <strong>Advanced Data Analytics course</strong>, while actively taking on freelance projects. Quick learner, clear communicator, always on time.</p>
+      <div class="tools-row">
+        <span class="tool-tag">Python</span>
+        <span class="tool-tag">pandas</span>
+        <span class="tool-tag">SQL</span>
+        <span class="tool-tag">Excel</span>
+        <span class="tool-tag">Power BI</span>
+        <span class="tool-tag">scikit-learn</span>
+        <span class="tool-tag">matplotlib</span>
+        <span class="tool-tag">seaborn</span>
+        <span class="tool-tag">GitHub</span>
+        <span class="tool-tag">Kaggle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-tag">My work</div>
+  <h2 class="section-title">Projects that solve<br/>real problems</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <h3 class="project-title">Sales Performance Dashboard</h3>
+      <p class="project-desc">Analyzed a real-world retail sales dataset to uncover revenue trends, top-performing products, and regional patterns. Built an interactive dashboard to make findings immediately actionable for business decisions.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">pandas</span>
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">Data Viz</span>
+      </div>
+      <a href="https://github.com" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <h3 class="project-title">Linear Regression: Predictive Analysis</h3>
+      <p class="project-desc">Built a linear regression model to predict continuous outcomes from structured data. Includes full data preprocessing pipeline, model evaluation with R² and RMSE, and residual visualizations to validate assumptions.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">scikit-learn</span>
+        <span class="project-tag">seaborn</span>
+        <span class="project-tag">Regression</span>
+      </div>
+      <a href="https://github.com" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <h3 class="project-title">Logistic Regression: Classification Model</h3>
+      <p class="project-desc">Developed a binary classification model using logistic regression on a Kaggle dataset. Achieved strong accuracy with full confusion matrix analysis, precision-recall reporting, and feature importance visualization.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">scikit-learn</span>
+        <span class="project-tag">Classification</span>
+        <span class="project-tag">Kaggle</span>
+      </div>
+      <a href="https://github.com" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-tag">What I bring</div>
+  <h2 class="section-title">Skills & tools</h2>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">Languages</div>
+      <div class="skill-item"><span class="skill-dot"></span>Python</div>
+      <div class="skill-item"><span class="skill-dot"></span>SQL</div>
+      <div class="skill-item"><span class="skill-dot"></span>Excel / VBA</div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Libraries</div>
+      <div class="skill-item"><span class="skill-dot"></span>pandas</div>
+      <div class="skill-item"><span class="skill-dot"></span>NumPy</div>
+      <div class="skill-item"><span class="skill-dot"></span>matplotlib</div>
+      <div class="skill-item"><span class="skill-dot"></span>seaborn</div>
+      <div class="skill-item"><span class="skill-dot"></span>scikit-learn</div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Visualization</div>
+      <div class="skill-item"><span class="skill-dot"></span>Power BI</div>
+      <div class="skill-item"><span class="skill-dot"></span>Tableau</div>
+      <div class="skill-item"><span class="skill-dot"></span>Google Sheets</div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Expertise</div>
+      <div class="skill-item"><span class="skill-dot"></span>Data Cleaning</div>
+      <div class="skill-item"><span class="skill-dot"></span>EDA</div>
+      <div class="skill-item"><span class="skill-dot"></span>Regression Models</div>
+      <div class="skill-item"><span class="skill-dot"></span>Dashboard Design</div>
+      <div class="skill-item"><span class="skill-dot"></span>Business Insights</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Get in touch</div>
+  <h2 class="section-title">Let's work together</h2>
+  <p class="contact-sub">Have a data problem you need solved? Looking for a freelance data analyst for your project? I'd love to hear from you.</p>
+  <a class="contact-email" href="mailto:yashaswinisharma1710@gmail.com">yashaswinisharma1710@gmail.com</a>
+  <a href="mailto:yashaswinisharma1710@gmail.com" class="btn-primary" style="display:inline-block;margin-bottom:2rem;">Send me an email</a>
+  <div class="social-links">
+    <a href="https://linkedin.com" class="social-link" target="_blank">LinkedIn</a>
+    <a href="https://github.com" class="social-link" target="_blank">GitHub</a>
+    <a href="https://www.fiverr.com" class="social-link" target="_blank">Fiverr</a>
+    <a href="https://www.upwork.com" class="social-link" target="_blank">Upwork</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Yashaswini Sharma · Data Analyst · Made with purpose
+</footer>
+
+</body>
+</html>
